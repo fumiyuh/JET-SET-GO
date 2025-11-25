@@ -1,0 +1,644 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>JET SET GO — Travel Agency</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- NAV -->
+  <header class="site-header">
+    <div class="header-inner container">
+
+       <div class="logo">
+  <img src="resources/outlined.png" alt="Jet Set Go Logo">
+</div>   
+        <div class="nav-wrapper">
+            <ul class="nav-list">
+              <li><a href="#top">Home</a></li>
+              <li><a href="#featured">Featured</a></li>
+              <li><a href="#packages">Packages</a></li>
+              <li><a href="#about">About us</a></li>
+              <li><a href="#contact">Contact us</a></li>
+            </ul>
+            <a href="#" class="cta">Sign-up</a>
+        </div>
+
+    </div>
+</header>
+
+
+  <!-- HERO SLIDER -->
+<section class="hero">
+
+  <!-- FLOATING BOOKING WIDGET -->
+  <div id="heroBooking" class="hero-booking" aria-label="Booking widget">
+    <form class="booking-inner" onsubmit="event.preventDefault()">
+      
+      <!-- CHECK-IN -->
+      <div class="booking-field">
+        <span class="field-label">Check-in</span>
+        <input id="bk-in" type="date" />
+        <span class="chev">▾</span>
+      </div>
+
+      <!-- CHECK-OUT -->
+      <div class="booking-field">
+        <span class="field-label">Check-out</span>
+        <input id="bk-out" type="date" />
+        <span class="chev">▾</span>
+      </div>
+
+      <!-- GUEST PICKER -->
+      <div class="booking-field guest-field" id="guestField">
+        <button type="button" class="guest-toggle" id="guestToggle" aria-haspopup="dialog" aria-expanded="false">
+          <span class="guest-label">Guests</span>
+          <span class="guest-summary" id="guestSummary">1 Adult</span>
+          <span class="chev">▾</span>
+        </button>
+
+        <!-- PANEL -->
+        <div class="guest-panel" id="guestPanel" role="dialog" aria-hidden="true">
+
+          <div class="guest-row">
+            <div class="guest-name">
+              <strong>Adults</strong>
+              <div class="guest-sub">Ages 13+</div>
+            </div>
+            <div class="guest-controls">
+              <button type="button" class="guest-decrease" data-type="adult">−</button>
+              <div class="guest-count" id="count-adult">1</div>
+              <button type="button" class="guest-increase" data-type="adult">+</button>
+            </div>
+          </div>
+
+          <div class="guest-row">
+            <div class="guest-name">
+              <strong>Children</strong>
+              <div class="guest-sub">Ages 2–12</div>
+            </div>
+            <div class="guest-controls">
+              <button type="button" class="guest-decrease" data-type="child">−</button>
+              <div class="guest-count" id="count-child">0</div>
+              <button type="button" class="guest-increase" data-type="child">+</button>
+            </div>
+          </div>
+
+          <div class="guest-actions">
+            <button type="button" class="btn-secondary guest-done" id="guestDone">Done</button>
+          </div>
+          
+        </div>
+      </div>
+
+      <!-- BOOK BUTTON -->
+      <div class="booking-action">
+        <button class="btn-primary" type="submit">Book Now</button>
+      </div>
+
+    </form>
+  </div>
+
+  <!-- HERO SLIDER -->
+  <div class="hero-slider" id="heroSlider" aria-roledescription="carousel">
+
+    <div class="hero-slide active">
+      <img src="resources/bulingan.jpg" alt="Hero 1">
+      <div class="hero-overlay">
+        <h1>Pinaka-Sure sa Pinaka Sur</h1>
+        <p>Your trusted gateway to the wonders, culture, and hidden gems of BARMM.</p>
+      </div>
+    </div>
+
+    <div class="hero-slide">
+      <img src="resources/Mang Sali Beach Resort.jpg" alt="Hero 2">
+      <div class="hero-overlay">
+        <h1>Wherever You Go, We Make It Easy!</h1>
+        <p>Simplifying your travel experience across the breathtaking landscapes of Bangsamoro.</p>
+      </div>
+    </div>
+
+    <div class="hero-slide">
+      <img src="resources/pink mosque.jpg" alt="Hero 2">
+      <div class="hero-overlay">
+        <h1>Where Every Journey is a Discovery</h1>
+        <p>Uncover the rich heritage, pristine islands, and vibrant traditions of the BARMM region.</p>
+      </div>
+    </div>
+
+    <div class="hero-slide">
+      <img src="resources/minandar.jpg" alt="Hero 2">
+      <div class="hero-overlay">
+        <h1>Travel with Heart, Explore with Passion</h1>
+        <p>Experience Bangsamoro’s warmth, stories, and soul in every destination.</p>
+      </div>
+    </div>
+
+    <div class="hero-slide">
+      <img src="resources/sitang.jpg" alt="Hero 2">
+      <div class="hero-overlay">
+        <h1>Your Path, Your Story</h1>
+        <p>Make meaningful memories as you explore the diverse cultures and communities of BARMM.</p>
+      </div>
+    </div>
+
+    <div class="hero-slide">
+      <img src="resources/grand mosque.jpg" alt="Hero 2">
+      <div class="hero-overlay">
+        <h1>Travel Easy, Live Breezy</h1>
+        <p>Enjoy seamless adventures through BARMM’s untouched natural beauty and serene escapes.</p>
+      </div>
+    </div>
+
+    <!-- FIXED HERO CONTROLS -->
+    <button class="hero-prev" type="button" aria-label="Previous slide">❮</button>
+    <button class="hero-next" type="button" aria-label="Next slide">❯</button>
+    <div class="hero-dots" id="heroDots" aria-hidden="false"></div>
+
+  </div>
+
+</section>
+
+
+  <!-- Featured Tours -->
+  <section id="featured" class="featured slide-in">
+  <div class="container">
+    <h2>Our Featured Tours</h2>
+    <p class="lead">Favorite destinations based on reviews</p>
+
+      <div class="featured-grid">
+
+          <!-- CARD 1 — Top Sales -->
+          <div class="tour-card-poster">
+            <div class="tag-v2">BEST SELLER</div>
+            <img src="resources/Sulu.png" alt="Maguindanao Poster">
+          </div>
+
+          <!-- CARD 2 — 25% OFF -->
+          <div class="tour-card-poster">
+            <div class="tag-v2">POPULAR</div>
+            <img src="resources/maguindanao.png" alt="Basilan Poster">
+          </div>
+
+          <!-- CARD 3 — Top Rated -->
+          <div class="tour-card-poster">
+            <div class="tag-v2">Top Rated</div>
+            <img src="resources/basilan.png" alt="Sulu Poster">
+          </div>
+
+        </div>
+
+</section>
+
+
+  <!-- Tour Packages -->
+    <section class="tour-packages-section slide-in" id="packages">
+      <div class ="container">
+    <h2>Tour Packages</h2>
+    <p class="lead">Choose from our top-rated, best-selling travel packages</p>
+
+        <!-- START: Replaced tour-packages-grid content — 6 poster flip-cards -->
+<div class="tour-packages-grid">
+
+  <!-- PACKAGE 1: Flavors of Basilan -->
+  <article class="pkg-flip-card">
+    <div class="pkg-flip-inner">
+      <div class="pkg-front">
+        <span class="tag-v2">Top Rated</span>
+        <!-- swap src later if you want a different poster -->
+        <img src="resources/basilan.png" alt="Flavors of Basilan Poster">
+      </div>
+      <div class="pkg-back">
+        <h3>Flavors of Basilan</h3>
+        <ul>
+          <li>Roundtrip Airfare via Cebu Pacific</li>
+          <li>Roundtrip Land Transfers the whole trip</li>
+          <li>3 Days 2 Nights Accommodation at Kasinnahan Hotel</li>
+          <li>Lunch & Breakfast</li>
+          <li>Tour Guide</li>
+          <li>Entrance & Environmental Fees</li>
+          <li>Cottage Fees</li>
+          <li>Snorkeling Fee</li>
+        </ul>
+        <div class="pkg-footer">
+          <div class="pkg-price">Php 18,599 <span>/ pax</span></div>
+          <div class="pkg-actions">
+            <button class="btn-primary book-now">Book Now</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- PACKAGE 2: WATERful Itinerary -->
+  <article class="pkg-flip-card">
+    <div class="pkg-flip-inner">
+      <div class="pkg-front">
+        <span class="tag-v2">BEST SELLER</span>
+        <img src="resources/Sulu.png" alt="WATERful Itinerary Poster">
+      </div>
+      <div class="pkg-back">
+        <h3>WATERful Itinerary</h3>
+        <ul>
+          <li>Island-hopping Tours & Activities at Mang Sali / Tanduh</li>
+          <li>Transportation & Fuel Fees</li>
+          <li>Entrance & Environmental Fees</li>
+          <li>Accommodation at Peacekeepers Inn</li>
+          <li>Tour Guide & Escort Fees</li>
+        </ul>
+        <div class="pkg-footer">
+          <div class="pkg-price">Php 19,999 <span>/ pax</span></div>
+          <div class="pkg-actions">
+            <button class="btn-primary book-now">Book Now</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- PACKAGE 3: Eco Trails -->
+  <article class="pkg-flip-card">
+    <div class="pkg-flip-inner">
+      <div class="pkg-front">
+        <span class="tag-v2">Hot Package</span>
+        <img src="resources/del norte.png" alt="Eco Trails Poster">
+      </div>
+      <div class="pkg-back">
+        <h3>Eco Trails</h3>
+        <ul>
+          <li>Land transport: Ahround Travel & Tours (15-seater van)</li>
+          <li>Air transport: Philippine Airlines (MNL - CBO)</li>
+          <li>4 Days 2 Nights at Hotel Almaseer</li>
+          <li>Tour guide fees</li>
+          <li>Environmental & entrance fees to local sites</li>
+        </ul>
+        <div class="pkg-footer">
+          <div class="pkg-price">Php 19,999 <span>/ pax</span></div>
+          <div class="pkg-actions">
+            <button class="btn-primary book-now">Book Now</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- PACKAGE 4: ResilROAM Escape -->
+  <article class="pkg-flip-card">
+    <div class="pkg-flip-inner">
+      <div class="pkg-front">
+        <span class="tag-v2">POPULAR</span>
+        <img src="resources/maguindanao.png" alt="ResilROAM Escape Poster">
+      </div>
+      <div class="pkg-back">
+        <h3>ResilROAM Escape</h3>
+        <ul>
+          <li>Roundtrip economy airfare (Manila - Cotabato - Manila)</li>
+          <li>Private air-conditioned van transfers</li>
+          <li>4 Days 3 Nights accommodation</li>
+          <li>Entrance fees & permits for scheduled destinations</li>
+        </ul>
+        <div class="pkg-footer">
+          <div class="pkg-price">Php 19,999 <span>/ pax</span></div>
+          <div class="pkg-actions">
+            <button class="btn-primary book-now">Book Now</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- PACKAGE 5: Sama Journeys -->
+  <article class="pkg-flip-card">
+    <div class="pkg-flip-inner">
+      <div class="pkg-front">
+        <span class="tag-v2">Hot Package</span>
+        <img src="resources/tawi-tawi.png" alt="Sama Journeys Poster">
+      </div>
+      <div class="pkg-back">
+        <h3>Sama Journeys</h3>
+        <ul>
+          <li>Roundtrip Airfare via Cebu Pacific</li>
+          <li>Transportation & Energy Fees</li>
+          <li>3 Days 2 Nights at Almari Beach Resort</li>
+          <li>Entrance & Environmental Fees</li>
+          <li>Tour guide and escort fees</li>
+        </ul>
+        <div class="pkg-footer">
+          <div class="pkg-price">Php 18,499 <span>/ pax</span></div>
+          <div class="pkg-actions">
+            <button class="btn-primary book-now">Book Now</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- PACKAGE 6: Discover Lanao -->
+  <article class="pkg-flip-card">
+    <div class="pkg-flip-inner">
+      <div class="pkg-front">
+        <span class="tag-v2">Hot Package</span>
+        <img src="resources/lanao.png" alt="Discover Lanao Poster">
+      </div>
+      <div class="pkg-back">
+        <h3>Discover Lanao</h3>
+        <ul>
+          <li>Guided tours and activities</li>
+          <li>Lake Lanao boat ride</li>
+          <li>Entrance & environmental fees</li>
+          <li>3 Days 2 Nights accommodation</li>
+          <li>Cultural night & performances</li>
+        </ul>
+        <div class="pkg-footer">
+          <div class="pkg-price">Php 19,999 <span>/ pax</span></div>
+          <div class="pkg-actions">
+            <button class="btn-primary book-now">Book Now</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+</div>
+<!-- END: replaced content -->
+
+</section>
+
+<!-- ABOUT SECTION (Slider-only) -->
+<section id="about" class="about container slide-in">
+
+  <h2 class="about-title">Behind Jet Set Go</h2>
+
+  <div class="about-slider-wrap">
+    <div class="about-slider" id="aboutSlider">
+
+      <!-- Slide 1 -->
+      <figure class="about-slide active">
+        <img src="resources/about us.jpg" alt="">
+        <figcaption>
+          <h3>About Us</h3>
+          <p>Jet Set Go began in 2024 with a vision: to make travel simpler, kinder, and more connected. Built with the contribution of many, including founder Lawrence Acquiatan and the support of BSTM 2-305, Jet Set Go was created to offer travelers a new kind of journey—one that feels easy and enjoyable, yet meaningful and impactful.
+          Today, Jet Set Go stands as a travel partner that cares deeply about the destinations we touch. We work closely with local communities, empower small enterprises, and create travel experiences that leave lasting benefits. With every adventure, Jet Set Go continues its mission to make the world better, one trip at a time.</p>
+        </figcaption>
+      </figure>
+
+      <!-- Slide 5 -->
+      <figure class="about-slide">
+        <img src="resources/who we are.jpg" alt="">
+        <figcaption>
+          <h3>Who We Are</h3>
+          <p>Jet Set Go is a purpose-driven travel agency built on the belief that travel can change lives—not only for the traveler, but for the 𝗰𝗼𝗺𝗺𝘂𝗻𝗶𝘁𝗶𝗲𝘀 𝘁𝗵𝗲𝘆 𝗺𝗲𝗲𝘁 𝗮𝗹𝗼𝗻𝗴 𝘁𝗵𝗲 𝘄𝗮𝘆. Founded in 2024, and guided by the leadership of 𝗟𝗮𝘄𝗿𝗲𝗻𝗰𝗲 𝗔𝗰𝗾𝘂𝗶𝗮𝘁𝗮𝗻 alongside the partnership of 𝗕𝗦𝗧𝗠 𝟮-𝟯𝟬𝟱, Jet Set Go was created to redefine what responsible, meaningful travel looks like.
+          Our team is dedicated to creating travel experiences that are effortless, enriching, and community-focused. Every itinerary we craft is designed to support local people, highlight authentic culture, and leave a positive footprint. Jet Set Go continues to grow, not just as a business, but as a movement to make travel a force for good.</p>
+        </figcaption>
+      </figure>
+
+      <!-- Slide 4 -->
+      <figure class="about-slide">
+        <img src="resources/our story.jpg" alt="">
+        <figcaption>
+          <h3>Our Story</h3>
+          <p>Jet Set Go was created with a simple but powerful idea: 𝘁𝗿𝗮𝘃𝗲𝗹 𝘀𝗵𝗼𝘂𝗹𝗱 𝗯𝗲 𝗲𝗮𝘀𝘆 𝗳𝗼𝗿 𝘆𝗼𝘂 𝗮𝗻𝗱 𝗺𝗲𝗮𝗻𝗶𝗻𝗴𝗳𝘂𝗹 𝗳𝗼𝗿 𝘁𝗵𝗲 𝗰𝗼𝗺𝗺𝘂𝗻𝗶𝘁𝗶𝗲𝘀 𝘆𝗼𝘂 𝘃𝗶𝘀𝗶𝘁. Established in 2024, Jet Set Go grew out of a shared passion for purposeful, community-centered travel. The company’s foundation was strengthened by the vision of Lawrence Acquiatan and the collaborative support of BSTM 2-305, whose dedication helped bring Jet Set Go to life.
+          From day one, Jet Set Go has been committed to designing journeys that create real impact—uplifting local people, supporting small businesses, and celebrating culture with respect. Today, we continue to expand that mission, offering travelers experiences that are seamless, memorable, and rooted in giving back. With every trip, Jet Set Go stands by its promise: 𝗪𝗵𝗲𝗿𝗲𝘃𝗲𝗿 𝘆𝗼𝘂 𝗴𝗼, 𝘄𝗲 𝗺𝗮𝗸𝗲 𝗶𝘁 𝗲𝗮𝘀𝘆—and meaningful.</p>
+        </figcaption>
+      </figure>
+
+      <!-- Slide 2 -->
+      <figure class="about-slide">
+        <img src="resources/mission.jpg" alt="">
+        <figcaption>
+          <h3>Mission</h3>
+          <p>Our mission at Jet Set Go is to transform the way people travel by making every trip seamless, memorable, and rooted in purpose. We believe you’re not just traveling for yourself—you’re traveling in a way that helps others. With every journey, we partner with local communities, support small businesses, uplift local guides, and celebrate cultures with honesty and respect. We’re dedicated to simplifying your travel experience while ensuring that your presence creates positive, real-world impact. From planning to arrival, Jet Set Go makes it easy for you to explore the world and empowering for the communities you visit.</p>
+        </figcaption>
+      </figure>
+
+      <!-- Slide 3 -->
+      <figure class="about-slide">
+        <img src="resources/vision.jpg" alt="">
+        <figcaption>
+          <h3>Vision</h3>
+          <p>At Jet Set Go, we imagine a world where travel is more than movement from place to place—it’s a bridge that connects people, cultures, and stories. Our vision is to inspire journeys that are effortless for the traveler yet deeply impactful for the communities they touch. We strive to create a future where every adventure doesn’t just bring joy to the traveler, but also opportunity, support, and lasting benefits to the locals who make each destination special. Wherever you go, we aim to make it easy—and meaningful—for everyone involved.</p>
+        </figcaption>
+      </figure>
+    </div>
+
+    <!-- Arrows -->
+    <button class="about-prev" type="button">❮</button>
+    <button class="about-next" type="button">❯</button>
+    <div class="hero-dots" id="heroDots" aria-hidden="false"></div>
+
+
+    <!-- Dots -->
+    <div class="about-dots" id="aboutDots"></div>
+
+  </div>
+</section>
+
+
+  <!-- BARMM promotional -->
+        <section class="barmm">
+
+          <!-- PROMOTIONAL VIDEO SECTION -->
+          <div class="promo-section container">
+            
+            <h2 class="promo-title">Promotional Video</h2>
+
+            <button class="promo-thumb" type="button"
+                    aria-label="Play promotional video"
+                    data-video-id="https://www.youtube.com/embed/tMlqmDxD0fA">
+              <img src="resources/The Grand Mosque of Cotabato.jpg" alt="Promotional video thumbnail" />
+              <span class="promo-play">▶</span>
+            </button>
+
+          </div>
+
+        </section>
+
+        <!-- VIDEO LIGHTBOX (keep outside the promo block, not inside .barmm) -->
+        <div id="videoModal" class="video-modal" aria-hidden="true" role="dialog" aria-label="Promotional video">
+          <div class="video-modal-backdrop" data-close></div>
+          <div class="video-modal-panel" role="document">
+            <button class="video-close" type="button" aria-label="Close video" data-close>✕</button>
+            <div class="video-embed" data-embed></div>
+          </div>
+        </div>
+
+
+<section class="testimonials">
+  <div class="container">
+
+    <h2>Your Stories<br /><span class="accent">Our Pride</span></h2>
+
+    <div class="testi-track">
+
+      <div class="testi-inner">
+
+        <div class="testi-scroller">
+
+          <div class="testi-card" data-rating="5">
+            <div class="testi-meta">
+              <img class="testi-avatar" src="resources/icon1.jpg" />
+              <div>
+                <div class="testi-name">Andres Choi</div>
+                <div class="testi-rating"></div>
+              </div>
+            </div>
+            <p class="testi-text">“Jet Set Go gave us the smoothest experience! Highly recommended.”</p>
+          </div>
+
+          <div class="testi-card" data-rating="5">
+            <div class="testi-meta">
+              <img class="testi-avatar" src="resources/icon 4.jpg" />
+              <div>
+                <div class="testi-name">Jacques Hong</div>
+                <div class="testi-rating"></div>
+              </div>
+            </div>
+            <p class="testi-text">“Everything was perfectly organized — highly recommended.”</p>
+          </div>
+
+          <div class="testi-card" data-rating="5">
+            <div class="testi-meta">
+              <img class="testi-avatar" src="resources/icon6.jpg" />
+              <div>
+                <div class="testi-name">Kenzo Chwe</div>
+                <div class="testi-rating"></div>
+              </div>
+            </div>
+            <p class="testi-text">“We saw places we’d never discover on our own — loved it!”</p>
+          </div>
+
+          <div class="testi-card" data-rating="5">
+            <div class="testi-meta">
+              <img class="testi-avatar" src="resources/icon5.jpg" />
+              <div>
+                <div class="testi-name">Wave Lee</div>
+                <div class="testi-rating"></div>
+              </div>
+            </div>
+            <p class="testi-text">“The itinerary was packed with great spots — absolutely worth it!”</p>
+          </div>
+
+          <div class="testi-card" data-rating="4">
+            <div class="testi-meta">
+              <img class="testi-avatar" src="resources/icon2.jpg" />
+              <div>
+                <div class="testi-name">Dwight Yoon</div>
+                <div class="testi-rating"></div>
+              </div>
+            </div>
+            <p class="testi-text">“Super organized, friendly staff, and unforgettable places!”</p>
+          </div>
+
+          <div class="testi-card" data-rating="5">
+            <div class="testi-meta">
+              <img class="testi-avatar" src="resources/icon3.jpg" />
+              <div>
+                <div class="testi-name">Nikolai Uno</div>
+                <div class="testi-rating"></div>
+              </div>
+            </div>
+            <p class="testi-text">“A premium travel service without the premium price.”</p>
+          </div>
+
+        </div> <!-- .testi-scroller -->
+
+      </div> <!-- .testi-inner -->
+
+    </div> <!-- .testi-track -->
+
+  </div>
+</section>
+
+
+  <!--Footer -->
+<footer class="trav-footer">
+  <div class="trav-container">
+
+    <!-- Subscribe row -->
+    <div class="trav-subscribe">
+      <div class="trav-sub-left">
+        <h3>Subscribe to see secret deals<br><span>prices drop the moment you sign up!</span></h3>
+      </div>
+      <div class="trav-sub-right">
+        <div class="trav-sub-input">
+          <span class="icon-mail">✉️</span>
+          <input type="email" placeholder="Enter your email" aria-label="Enter your email">
+        </div>
+        <button class="trav-sub-btn">Subscribe</button>
+      </div>
+    </div>
+
+    <hr class="trav-divider">
+
+    <!-- Main content row -->
+     <section id="contact" class="slide-in">
+    <div class="trav-main">
+      <!-- Brand / contact -->
+      <div class="trav-brand">
+        <img src="resources/Logo__2_-removebg-preview.png" alt="Traveloo logo" class="trav-logo">
+        <ul class="trav-contact">
+          <li>📍 <span>South Wing, SM Mall of Asia, Seaside Bivd, Pasay City, 1300 Metro Manila</span></li>
+          <li>⏰ <span>Hours: 8:00 - 17:00, Mon - Sat</span></li>
+          <li>✉️ <span>JetSetGo@gmail.com</span></li>
+          <li class="trav-phone"><small>Need help? Call us</small><strong>0925 - 144 - 2382</strong></li>
+        </ul>
+      </div>
+
+      <!-- Link columns -->
+      <div class="trav-links">
+        <div class="trav-col">
+          <h4>Support</h4>
+          <ul>
+            <li><a href="#">Forum support</a></li>
+            <li><a href="#">Help Center</a></li>
+            <li><a href="#">Live chat</a></li>
+            <li><a href="#">Security</a></li>
+            <li><a href="#">Privacy</a></li>
+          </ul>
+        </div>
+        <div class="trav-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Community Blog</a></li>
+            <li><a href="#">Jobs and Careers</a></li>
+            <li><a href="#">Contact Us</a></li>
+            <li><a href="#">Our Awards</a></li>
+          </ul>
+        </div>
+        <div class="trav-col">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="#">Tour Guide</a></li>
+            <li><a href="#">Tour Booking</a></li>
+            <li><a href="#">Hotel Booking</a></li>
+            <li><a href="#">Ticket Booking</a></li>
+            <li><a href="#">Rental Services</a></li>
+          </ul>
+        </div>
+        <div class="trav-col">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="#">Terms of Service</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Cookies Policy</a></li>
+            <li><a href="#">Refund Policy</a></li>
+            <li><a href="#">Data Policy</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <hr class="trav-divider light">
+  </div>
+</footer>
+      <button id="scrollTopBtn" class="scroll-top" aria-label="Scroll to top" title="Back to top">
+      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path fill="currentColor" d="M12 4l-8 8h5v8h6v-8h5z"></path>
+      </svg>
+      </button>
+  <script src="apps.js"></script>
+  
+</body>
+</html>
